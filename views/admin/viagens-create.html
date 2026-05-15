@@ -1,0 +1,123 @@
+<main class="app-main">
+  <div class="app-content-header">
+    <div class="container-fluid">
+      <div class="row align-items-center">
+        <div class="col-sm-6">
+          <h3 class="mb-0">Nova Solicitacao de Viagem</h3>
+        </div>
+        <div class="col-sm-6 text-sm-end">
+          <a href="{function="appUrl('/admin/viagens')"}" class="btn btn-outline-secondary">Voltar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-content">
+    <div class="container-fluid">
+      <form action="{function="appUrl('/admin/viagens/create')"}" method="post" class="needs-validation" novalidate>
+        {function="csrfField()"}
+
+        <div class="row g-3">
+          <div class="col-12 col-xl-8">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Dados da viagem</h3>
+              </div>
+              <div class="card-body">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label" for="empresa_id">Empresa / Orgao</label>
+                    <select class="form-select" id="empresa_id" name="empresa_id">
+                      <option value="">Selecionar</option>
+                      {loop="$empresas"}
+                      <option value="{$value.id}">{$value.razao_social} {$value.orgao}</option>
+                      {/loop}
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="orcamento_id">Orcamento</label>
+                    <select class="form-select" id="orcamento_id" name="orcamento_id">
+                      <option value="">Sem orcamento vinculado</option>
+                      {loop="$orcamentos"}
+                      <option value="{$value.id}">{$value.localizador} - {$value.origem} / {$value.destino}</option>
+                      {/loop}
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="origem">Origem</label>
+                    <input class="form-control" id="origem" name="origem" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="destino">Destino</label>
+                    <input class="form-control" id="destino" name="destino" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="data_ida">Ida</label>
+                    <input class="form-control" type="datetime-local" id="data_ida" name="data_ida">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="data_volta">Volta</label>
+                    <input class="form-control" type="datetime-local" id="data_volta" name="data_volta">
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label" for="companhia">Companhia</label>
+                    <input class="form-control" id="companhia" name="companhia">
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label" for="classe">Classe</label>
+                    <input class="form-control" id="classe" name="classe" placeholder="Economica, Executiva">
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label" for="bagagem">Bagagem</label>
+                    <input class="form-control" id="bagagem" name="bagagem">
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label" for="escalas">Escalas</label>
+                    <input class="form-control" id="escalas" name="escalas">
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label" for="localizador">Localizador</label>
+                    <input class="form-control" id="localizador" name="localizador">
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label" for="valor_total">Valor total</label>
+                    <input class="form-control" id="valor_total" name="valor_total" inputmode="decimal" placeholder="0,00">
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="observacoes">Observacoes</label>
+                    <textarea class="form-control" id="observacoes" name="observacoes" rows="3"></textarea>
+                  </div>
+                </div>
+              </div>
+              <div class="card-footer text-end">
+                <button class="btn btn-primary" type="submit">Criar solicitacao</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-xl-4">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Passageiros</h3>
+              </div>
+              <div class="card-body" style="max-height: 520px; overflow:auto;">
+                {loop="$passageiros"}
+                <div class="form-check border-bottom py-2">
+                  <input class="form-check-input" type="checkbox" name="passageiros[]" value="{$value.id_passageiros}" id="passageiro_{$value.id_passageiros}">
+                  <label class="form-check-label" for="passageiro_{$value.id_passageiros}">
+                    <strong>{$value.nome_passageiros}</strong><br>
+                    <small class="text-secondary">{$value.email}</small>
+                  </label>
+                </div>
+                {/loop}
+              </div>
+              <div class="card-footer">
+                <a href="{function="appUrl('/admin/passageiros/create')"}" class="btn btn-outline-primary w-100">Cadastrar passageiro</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>

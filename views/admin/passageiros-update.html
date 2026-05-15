@@ -1,0 +1,65 @@
+<div class="card card-info card-outline mb-4">
+  <div class="card-header">
+    <h3 class="card-title">Editar Passageiro</h3>
+  </div>
+
+  <form class="needs-validation" method="post" action="{function="appUrl('/admin/passageiros/' . $passageiros.id_passageiros)"}" novalidate>
+    {function="csrfField()"}
+    <div class="card-body">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label for="nome_passageiros" class="form-label">Nome completo</label>
+          <input type="text" id="nome_passageiros" name="nome_passageiros" class="form-control" value="{$passageiros.nome_passageiros}" required>
+        </div>
+        <div class="col-md-3">
+          <label for="cpf" class="form-label">CPF</label>
+          <input type="text" id="cpf" name="cpf" class="form-control" value="{$passageiros.cpf}">
+        </div>
+        <div class="col-md-3">
+          <label for="rg" class="form-label">RG</label>
+          <input type="text" id="rg" name="rg" class="form-control" value="{$passageiros.rg}">
+        </div>
+        <div class="col-md-3">
+          <label for="data_nascimento" class="form-label">Data nascimento</label>
+          <input type="date" id="data_nascimento" name="data_nascimento" class="form-control" value="{$passageiros.data_nascimento}">
+        </div>
+        <div class="col-md-3">
+          <label for="sexo" class="form-label">Sexo</label>
+          <input type="text" id="sexo" name="sexo" class="form-control" value="{$passageiros.sexo}">
+        </div>
+        <div class="col-md-3">
+          <label for="telefone" class="form-label">Telefone</label>
+          <input type="tel" id="telefone" name="telefone" class="form-control" value="{$passageiros.telefone}">
+        </div>
+        <div class="col-md-3">
+          <label for="email" class="form-label">Email</label>
+          <input type="email" id="email" name="email" class="form-control" value="{$passageiros.email}" required>
+        </div>
+        <div class="col-md-6">
+          <label for="empresa_id" class="form-label">Empresa</label>
+          <select id="empresa_id" name="empresa_id" class="form-select">
+            <option value="">Sem empresa</option>
+            {loop="$empresas"}
+            <option value="{$value.id}" {if="$passageiros.empresa_id == $value.id"}selected{/if}>{$value.razao_social}</option>
+            {/loop}
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label for="cargo" class="form-label">Cargo</label>
+          <input type="text" id="cargo" name="cargo" class="form-control" value="{$passageiros.cargo}">
+        </div>
+        <div class="col-md-3">
+          <label for="status" class="form-label">Status</label>
+          <select id="status" name="status" class="form-select">
+            <option {if="$passageiros.status == 'Ativo'"}selected{/if}>Ativo</option>
+            <option {if="$passageiros.status == 'Inativo'"}selected{/if}>Inativo</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="card-footer d-flex justify-content-between">
+      <a href="{function="appUrl('/admin/passageiros')"}" class="btn btn-outline-secondary">Voltar</a>
+      <button type="submit" class="btn btn-primary">Atualizar</button>
+    </div>
+  </form>
+</div>

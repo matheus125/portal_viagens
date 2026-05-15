@@ -1,0 +1,112 @@
+<main class="app-main">
+  <div class="app-content-header">
+    <div class="container-fluid">
+      <div class="row align-items-center">
+        <div class="col-sm-6">
+          <h3 class="mb-0">Dashboard Executivo</h3>
+        </div>
+        <div class="col-sm-6">
+          <ol class="breadcrumb float-sm-end">
+        <li class="breadcrumb-item"><a href="{function="appUrl('/admin/index/')"}">Home</a></li>
+            <li class="breadcrumb-item active">Dashboard</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-content">
+    <div class="container-fluid">
+      <div class="row g-3">
+        <div class="col-12 col-md-6 col-xl-3">
+          <div class="card metric-card">
+            <div class="card-body">
+              <span class="text-secondary">Total de viagens</span>
+              <h2 class="mt-2 mb-0">{$total_viagens}</h2>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-3">
+          <div class="card metric-card">
+            <div class="card-body">
+              <span class="text-secondary">Passageiros</span>
+              <h2 class="mt-2 mb-0">{$total_passageiros}</h2>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-3">
+          <div class="card metric-card">
+            <div class="card-body">
+              <span class="text-secondary">Pendentes</span>
+              <h2 class="mt-2 mb-0">{$viagens_pendentes}</h2>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-3">
+          <div class="card metric-card">
+            <div class="card-body">
+              <span class="text-secondary">Financeiro</span>
+              <h2 class="mt-2 mb-0">R$ {function="formatPrice($total_financeiro)"}</h2>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3 mt-1">
+        <div class="col-12 col-xl-8">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Operacao</h3>
+            </div>
+            <div class="card-body">
+              <div class="row g-3">
+                <div class="col-md-4">
+                  <span class="text-secondary">Emitidas hoje</span>
+                  <h4>{$viagens_emitidas_hoje}</h4>
+                </div>
+                <div class="col-md-4">
+                  <span class="text-secondary">Empresas ativas</span>
+                  <h4>{$empresas_ativas}</h4>
+                </div>
+                <div class="col-md-4">
+                  <span class="text-secondary">Cancelamentos</span>
+                  <h4>{$cancelamentos}</h4>
+                </div>
+              </div>
+              <div id="sales-chart" class="mt-4"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-xl-4">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Alertas</h3>
+            </div>
+            <div class="card-body p-0">
+              <table class="table table-sm mb-0">
+                <tbody>
+                  {loop="$alertas"}
+                  <tr>
+                    <td>{$value.tipo}</td>
+                    <td>{$value.titulo}</td>
+                    <td>{$value.data_referencia}</td>
+                  </tr>
+                  {/loop}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  window.dashboardCharts = {
+    viagensPorMes: {function="jsonEncode($viagens_por_mes)"},
+    gastosMensais: {function="jsonEncode($gastos_mensais)"},
+    statusViagens: {function="jsonEncode($status_viagens)"}
+  };
+</script>

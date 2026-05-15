@@ -1,0 +1,43 @@
+<main class="app-main">
+  <div class="app-content-header">
+    <div class="container-fluid d-flex justify-content-between align-items-center">
+      <h3 class="mb-0">Empresas e Orgaos</h3>
+      <a href="{function="appUrl('/admin/empresas/create')"}" class="btn btn-primary">Nova empresa</a>
+    </div>
+  </div>
+  <div class="app-content">
+    <div class="container-fluid">
+      <div class="card">
+        <div class="table-responsive">
+          <table class="table table-striped mb-0">
+            <thead>
+              <tr>
+                <th>Empresa</th>
+                <th>Contrato</th>
+                <th>Consultor</th>
+                <th>Contato</th>
+                <th>Local</th>
+                <th class="text-end">Acoes</th>
+              </tr>
+            </thead>
+            <tbody>
+              {loop="$empresas"}
+              <tr>
+                <td>{$value.informacoes_gerais}</td>
+                <td>{$value.informacoes_os}</td>
+                <td>{$value.consultor}</td>
+                <td>{$value.telefone} / {$value.email}</td>
+                <td>{$value.local_servico}</td>
+                <td class="text-end">
+                  <a href="{function="appUrl('/admin/empresas/' . $value.id)"}" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                  <a href="{function="appUrl('/admin/empresas/' . $value.id . '/delete')"}" onclick="return confirm('Deseja realmente excluir esta empresa?')" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+                </td>
+              </tr>
+              {/loop}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

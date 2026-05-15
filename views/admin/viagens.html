@@ -1,0 +1,66 @@
+<main class="app-main">
+  <div class="app-content-header">
+    <div class="container-fluid">
+      <div class="row align-items-center">
+        <div class="col-sm-6">
+          <h3 class="mb-0">Gestao de Viagens</h3>
+        </div>
+        <div class="col-sm-6 text-sm-end">
+          <a href="{function="appUrl('/admin/viagens/create')"}" class="btn btn-primary">
+            <i class="bi bi-plus-lg"></i> Nova solicitacao
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-content">
+    <div class="container-fluid">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Fluxo operacional</h3>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Empresa</th>
+                <th>Trecho</th>
+                <th>Ida</th>
+                <th>Passageiros</th>
+                <th>Status</th>
+                <th>Total</th>
+                <th class="text-end">Acoes</th>
+              </tr>
+            </thead>
+            <tbody>
+              {loop="$viagens"}
+              <tr>
+                <td>{$value.id}</td>
+                <td>
+                  <strong>{$value.empresa}</strong><br>
+                  <small class="text-secondary">{$value.orgao}</small>
+                </td>
+                <td>{$value.origem} &rarr; {$value.destino}</td>
+                <td>{$value.data_ida}</td>
+                <td>{$value.total_passageiros}</td>
+                <td><span class="badge text-bg-primary">{$value.status}</span></td>
+                <td>R$ {function="formatPrice($value.valor_total)"}</td>
+                <td class="text-end">
+                  <a href="{function="appUrl('/admin/viagens/' . $value.id)"}" class="btn btn-sm btn-outline-primary">
+                    <i class="bi bi-eye"></i>
+                  </a>
+                  <a href="{function="appUrl('/admin/viagens/' . $value.id . '/pdf')"}" class="btn btn-sm btn-outline-secondary" target="_blank">
+                    <i class="bi bi-filetype-pdf"></i>
+                  </a>
+                </td>
+              </tr>
+              {/loop}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
