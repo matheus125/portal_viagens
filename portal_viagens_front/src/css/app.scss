@@ -1,0 +1,90 @@
+body {
+  background: #f3f6fa;
+  color: #1c2a3a;
+}
+
+.app-shell {
+  background:
+    radial-gradient(circle at top right, rgba(169, 216, 247, 0.32), transparent 30rem),
+    #f3f6fa;
+}
+
+.app-header {
+  border-bottom: 1px solid rgba(20, 83, 166, 0.1);
+}
+
+.drawer-brand {
+  background: rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.drawer-active {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.page-surface {
+  min-height: calc(100vh - 50px);
+}
+
+.page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.metric-card {
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.92);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.metric-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(20, 83, 166, 0.12);
+}
+
+.login-page {
+  min-height: 100vh;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(169, 216, 247, 0.36), transparent 18rem),
+    radial-gradient(circle at 82% 22%, rgba(0, 168, 132, 0.18), transparent 16rem),
+    linear-gradient(135deg, #2374d8, #1453a6 68%, #1c2a3a);
+  position: relative;
+  overflow: hidden;
+}
+
+.login-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(115deg, transparent 0 22%, rgba(255, 255, 255, 0.08) 22% 23%, transparent 23% 100%),
+    linear-gradient(160deg, transparent 0 58%, rgba(255, 255, 255, 0.07) 58% 59%, transparent 59% 100%);
+  pointer-events: none;
+}
+
+.login-card {
+  width: min(100%, 430px);
+  border-radius: 14px;
+  box-shadow: 0 24px 80px rgba(28, 42, 58, 0.28);
+  z-index: 1;
+}
+
+.resource-dialog {
+  width: min(960px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+}
+
+.q-card {
+  border-radius: 10px;
+}
+
+.q-table th {
+  color: #1453a6;
+  font-weight: 700;
+}
